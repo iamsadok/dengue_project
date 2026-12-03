@@ -1,0 +1,28 @@
+library(dplyr)
+annual_summary<-read.csv(
+  "output/tables/annual_summary.csv"
+)
+annual_peak<-read.csv(
+  "output/tables/annual_peak.csv"
+)
+monthly_summary<-read.csv(
+  "output/tables/monthly_summary.csv"
+)
+annual_change<-read.csv(
+  "output/tables/annual_change.csv"
+)
+#1.找出病例數最高的年度
+highest_year<-annual_summary%>%
+  arrange(desc(annual_cases))%>%
+  slice(1)
+print(highest_year)
+#2.找出病例數最高的月份
+highest_month<-monthly_summary%>%
+  arrange(desc(total_cases))%>%
+  slice(1)
+print(highest_month)
+#3.找出病例變化最大年分
+largest_increase<-annual_change%>%
+  arrange(desc(case_change))%>%
+  slice(1)
+print(largest_increase)

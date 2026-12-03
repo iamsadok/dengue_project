@@ -1,0 +1,62 @@
+library(dplyr)
+#讀取資料
+dengue_clean<-read.csv(
+  "data/processed/dengue_clean.csv"
+)
+#1.計算年度病例總數
+annual_summary<-dengue_clean%>%
+  group_by(year)%>%
+  summarise(
+    annual_cases=sum(confirmed_cases)
+  )
+print(annual_summary)
+
+#2.計算年度每月平均病例數
+annual_mean<-dengue_clean%>%
+  group_by(year)%>%
+  summarise(
+    monthly_mean=mean(confirmed_cases)
+  )
+print(annual_mean)
+
+#3.找出年度最高病例月份
+annual_peak<-dengue_clean%>%
+  group_by(year)%>%
+  summarise(
+    peak_cases=max(confirmed_cases),
+    peak_month=month[which.max(confirmed_cases)]
+  )
+print(annual_peak)
+
+#4.計算各位月份病例分布
+monthly_summary<-dengue_clean%>%
+  group_by(month)%>%
+  summarise(
+    total_cases=sum(confirmed_cases),
+    mean_cases=mean(confirmed_cases)
+    )
+print(monthly_summary)
+
+#5.輸出分析結果
+dir.create("output/tables", recursive=TRUE,
+           showWarnings=FALSE)
+write.csv(
+  annual_summary,
+  "output/tables/annual_summary.csv",
+  row.names=FALSE
+)
+write.csv(
+  annual_mean,
+  "output/tables/annual_mean.csv",
+  row.names=FALSE
+)
+write.csv(
+  annual_peak,
+  "output/tables/annual_peak.csv",
+  row.names=FALSE
+)
+write.csv(
+  monthly_summary,
+  "output/tables/monthly_summary.csv",
+  row.names=FALSE
+)
